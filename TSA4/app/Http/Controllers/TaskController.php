@@ -50,13 +50,10 @@ class TaskController extends Controller
             'status' => 'required|in:pending,done',
         ]);
 
-        // Get the task's previous status directly from the database
         $previousStatus = Task::where('id', $task->id)->value('status');
 
-        // Update the task
         $task->update($validated);
 
-        // Send email only when the status changes to done for the first time
         if ($previousStatus !== 'done' && $validated['status'] === 'done') {
             Mail::to(config('mail.task_recipient'))
                 ->send(new TaskCompletedMail($task));

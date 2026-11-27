@@ -7,17 +7,14 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
 
-// Public pages
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
 
-// Public task list
 Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
 
-// Existing POS routes
 Route::get('/customers', [CustomerController::class, 'index'])->name('customers');
 Route::get('/customers/create', [CustomerController::class, 'create'])->name('customers.create');
 Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
@@ -30,7 +27,6 @@ Route::post('/users', [UserController::class, 'store'])->name('users.store');
 Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
 Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
 
-// Authenticated pages and task management
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
